@@ -27,6 +27,9 @@ aCoral 由内核（kernel）和外围模块（Peripheral）两大部分组成。
 外围模块目前aCoral暂时删除了文件系统、GUI，驱动管理和Net（LWIP）正在重新构建。
 
 ## 1.3 aCoral文件结构
+* doc : 文档
+  * old : 早期文档
+  * pic : wiki的图片
 * include
   * acoral.h : aCoral对外总头文件，user文件夹下的用户应用通过包含该头文件，来使用aCoral提供的机制
   * autocfg.h : aCoral配置文件，本来是用于menuconfig图形界面配置aCoral的，现在没有图形界面了，只能手动配置
