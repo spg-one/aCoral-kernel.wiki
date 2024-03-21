@@ -8,3 +8,9 @@ aCoral由内核模块和外围模块组成，其中内核模块对应于kernel�
 * hal文件夹中需要使用kernel中的内容（函数、变量），则需要以参数的形式传入，这是为了保证在下层中，不包含上层的头文件。例如，在hal_timer_init()函数中，需要使用acoral_ticks_entry()函数来初始化定时器，此时不能直接在hal_timer_init中使用acoral_ticks_entry，而必须通过hal_timer_init的参数，将acoral_ticks_entry函数的指针以参数形式传进来使用。
 
 这样分层的设计理念，可以尽可能降低上下层之间的耦合度。
+
+# 2. aCoral设计规范
+* kernel文件夹中的代码提供了aCoral最核心的内核机制，不应该轻易修改。如果需要针对特殊应用场景，新增机制，请在lib文件夹中进行开发。
+* hal文件夹中，不同的SOC放在不同的文件夹中。
+
+# 3. aCoral代码编写规范
