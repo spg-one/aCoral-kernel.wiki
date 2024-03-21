@@ -30,6 +30,8 @@ aCoral 由内核（kernel）和外围模块（Peripheral）两大部分组成。
 * doc : 文档
   * old : 早期文档
   * pic : wiki的图片
+  * html : doxygen文档
+  * Doxyfile : doxygen配置
 * include
   * acoral.h : aCoral对外总头文件，user文件夹下的用户应用通过包含该头文件，来使用aCoral提供的机制
   * autocfg.h : aCoral配置文件，本来是用于menuconfig图形界面配置aCoral的，现在没有图形界面了，只能手动配置
