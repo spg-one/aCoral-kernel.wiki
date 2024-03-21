@@ -15,8 +15,7 @@
 
 ## 1.2 aCoral系统架构 
 aCoral-kernel由内核模块和外围模块两大部分组成。其中内核模块包含中断管理系统、内存管理系统、线程管理系统和线程交互系统；外围模块包括驱动管理、图形用户界面（GUI）、文件系统和网络模块（Net）。如图所示
-
- <img src="https://github.com/spg-one/aCoral-kernel/blob/main/doc/pic/aCoral-wiki-aCoral-module.drawio.png" width = "500" height = "500"/>
+![aCoral-module](https://github.com/spg-one/aCoral-kernel/blob/main/doc/pic/aCoral-wiki-aCoral-module.drawio.png)
 
 内核模块中:
 * 中断管理系统负责响应并处理处理来自外部和内部的所有中断（异常），例如时钟中断、按键中断等；
