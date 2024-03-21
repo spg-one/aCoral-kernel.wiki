@@ -14,11 +14,11 @@
 嵌入式操作操作系统一般都是实时的，但是如何做到强实时是一个很棘手的问题，为强实时计算密集型应用（航空电子、舰载电子 „„）提供可靠运行支持是aCoral 开发的强力主线。目前 aCoral 提供了强实时内核机制（优先级位图法、优先级天花板协议、差分时间链、最多关中断时间）。与此同时，aCoral 还提供了强实时调度策略：RM调度算法，强实时确保策略也正在研究中。aCoral 会像珊瑚一样成长......
 
 ## 1.2 aCoral系统架构 
-aCoral 由内核（kernel）和外围模块（Peripheral）两大部分组成。其中内核又包含中断管理系统、内存管理系统、线程管理系统和线程交互系统；外围模块包括驱动管理、图形用户界面（GUI）、文件系统和网络模块（Net）。如图所示
+aCoral-kernel由内核模块和外围模块两大部分组成。其中内核模块包含中断管理系统、内存管理系统、线程管理系统和线程交互系统；外围模块包括驱动管理、图形用户界面（GUI）、文件系统和网络模块（Net）。如图所示
 
  <img src="https://github.com/spg-one/aCoral-kernel/blob/main/doc/pic/aCoral%20architecture.png" width = "500" height = "540"/>
 
-内核中:
+内核模块中:
 * 中断管理系统负责响应并处理处理来自外部和内部的所有中断（异常），例如时钟中断、按键中断等；
 * 内存管理系统负责SDRAM内存管理，包括内存的分配、回收算法的实现；
 * 线程管理系统包括线程调度机制和线程调度策略两个部分，负责创建、挂起、杀死线程等操作以及按照何种策略来调度线程；
@@ -36,12 +36,12 @@ aCoral 由内核（kernel）和外围模块（Peripheral）两大部分组成。
   * acoral.h : aCoral对外总头文件，user文件夹下的用户应用通过包含该头文件，来使用aCoral提供的机制
   * autocfg.h : aCoral配置文件，本来是用于menuconfig图形界面配置aCoral的，现在没有图形界面了，只能手动配置
 * src
-  * driver : 驱动文件夹,存放系统的驱动程序
-  * hal（Hardware Abstract Layer) : 硬件抽象层文件夹，将不同SOC抽象成一致的接口给内核使用。 
-  * kernel : 内核文件夹 
+  * driver : 外围模块中的驱动,存放系统的驱动程序
+  * hal（Hardware Abstract Layer) : 内核模块的硬件抽象层，将不同SOC抽象成一致的接口给kernel使用。 
+  * kernel : 内核模块的核心 
     * include: 内核的头文件目录 
     * src: 内核的源码目录 
-  * plugin : 项目扩展插件目录，比如文件系统，GUI，LWIP等等。 
+  * plugin : 外围模块（除driver），比如文件系统，GUI，LWIP等等。 
   * lib : 库目录。 
   * user : 用户程序目录。 
     * user.c 中的 user_main 是用户程序的入口函数，可以在这个函数里添加自己的应用。 
