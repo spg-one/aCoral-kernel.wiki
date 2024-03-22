@@ -14,3 +14,12 @@ aCoral由内核模块和外围模块组成，其中内核模块对应于kernel�
 * hal文件夹中，不同的SOC放在不同的文件夹中。
 
 # 3. aCoral代码编写规范
+## 3.1 头文件
+* kernel层头文件请直接使用hal.h，不要去单独使用hal文件夹里面的头文件
+* 每个头文件用#ifndef包裹,以xxx.h为例： 
+```
+#ifndef ACORAL_XXX_H
+#define ACORAL_XXX_H
+......
+#endif
+```
