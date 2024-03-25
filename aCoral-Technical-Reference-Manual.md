@@ -1,5 +1,5 @@
 # 1. 启动
-对于不同的SOC，上电之后的启动流程各不相同，因此本仓库中并没有SOC上电之后最初的启动代码（一般常见的名称包括start.S、crt.S等），这部分代码由SOC的厂商提供。最初的上电启动代码中应包含时钟初始化、存储器初始化、堆栈初始化、串口初始化、等bootloader的基本内容，最后跳转到aCoral内核中kernel/core.c的acoral_start()函数。
+对于不同的SOC，上电之后的启动流程各不相同，因此本仓库中并没有SOC上电之后最初的启动代码（一般常见的名称包括start.S、crt.S等），这部分代码由SOC的厂商提供。最初的上电启动代码中应包含时钟初始化、存储器初始化、堆栈初始化、串口初始化、等bootloader的基本内容，最后跳转到aCoral内核中`kernel/core.c`的`acoral_start()`函数。
 ```
 void acoral_start()
 {
