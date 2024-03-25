@@ -12,8 +12,8 @@ void acoral_start()
 	acoral_core_cpu_start();
 }
 ```
-* acoral_module_init()就是对内核模块中的线程管理、线程交互、内存管理、中断管理四个子模块进行初始化；
-* acoral_core_cpu_start()中会创建init、idle、daem三个最基础的线程，分别用于系统初始化、系统空转、线程回收，最后开启系统调度器，并切换到init、idle、daem三个中优先级最高的init线程，从此一去不返...
+* `acoral_module_init()`就是对内核模块中的线程管理、线程交互、内存管理、中断管理四个子模块进行初始化；
+* `acoral_core_cpu_start()`中会创建init、idle、daem三个最基础的线程，分别用于系统初始化、系统空转、线程回收，最后开启系统调度器，并切换到init、idle、daem三个中优先级最高的init线程，从此一去不返...
 
 # 2. 线程管理
 ## 2.1 线程数据结构
