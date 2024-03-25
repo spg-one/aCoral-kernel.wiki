@@ -16,3 +16,13 @@ void acoral_start()
 * acoral_core_cpu_start()中会创建init、idle、daem三个最基础的线程，分别用于系统初始化、系统空转、线程回收，最后开启系统调度器，并切换到init、idle、daem三个中优先级最高的init线程，从此一去不返...
 
 # 2. 线程管理
+## 2.1 线程数据结构
+### 2.1.1 TCB
+
+### 2.1.2 线程状态
+* ACORAL_THREAD_STATE_EXIT 表示线程已经执行完毕，但是还不能被daem线程释放。这个状态是针对多核系统的，单核系统没啥用。考虑如下场景：假设核0线程A执行完毕，进入ACORAL_THREAD_STATE_EXIT状态，并被加入acoral_res_release_queue队列，但是还没有切换到下一个线程，此时核1的daem线程访问acoral_res_release_queue队列，直接把线程A释放了，线程A的TCB、堆栈都没了，那核0上的线程A就没法切换到下一个线程了，因为线程切换过程acoral_real_sched会用到旧线程A的TCB和堆栈，现在没了，怎么切换？
+* ACORAL_THREAD_STATE_RELEASE 表示线程在变成ACORAL_THREAD_STATE_EXIT状态之后，已经被切换了，此时线程的TCB、堆栈都没用了，可以被daem线程释放。
+
+## 2.2 线程管理接口
+
+## 
